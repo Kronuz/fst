@@ -161,6 +161,8 @@ memory.
 
 ## 📚 Documentation
 
+- [A Map of Blocks](https://kronuz.github.io/blog/fst/):
+  the Familiars post on why it exists and how it works.
 - [ARCHITECTURE.md](ARCHITECTURE.md): the builder, the byte layout, lookup, and
   the ordered walks.
 - [docs/perf/comparators.md](docs/perf/comparators.md): the lookup benchmark's
