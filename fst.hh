@@ -44,6 +44,8 @@
 
 #if defined(__SSE2__) || defined(__x86_64__)
 #include <emmintrin.h>
+#elif defined(__ARM_NEON) && defined(__aarch64__)
+#include <arm_neon.h>
 #endif
 
 // The builder's node writer is inlined into write(): as a call it costs 5-10% of a small build.
@@ -115,6 +117,18 @@ inline std::size_t find_label(const std::uint8_t* labels, std::size_t n, std::ui
 		unsigned m = unsigned(_mm_movemask_epi8(_mm_cmpeq_epi8(_mm_loadu_si128(reinterpret_cast<const __m128i*>(labels + i)), needle)));
 		if (m) {
 			std::size_t at = i + unsigned(__builtin_ctz(m));
+			return at < n ? at : n;
+		}
+	}
+	return n;
+#elif defined(__ARM_NEON) && defined(__aarch64__)
+	const uint8x16_t needle = vdupq_n_u8(label);
+	for (std::size_t i = 0; i < n; i += 16) {
+		// The narrowing shift packs the 16 byte compares into one word, four bits per byte.
+		const uint8x16_t eq = vceqq_u8(vld1q_u8(labels + i), needle);
+		const std::uint64_t m = vget_lane_u64(vreinterpret_u64_u8(vshrn_n_u16(vreinterpretq_u16_u8(eq), 4)), 0);
+		if (m) {
+			std::size_t at = i + unsigned(__builtin_ctzll(m)) / 4;
 			return at < n ? at : n;
 		}
 	}

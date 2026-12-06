@@ -34,7 +34,7 @@ or fuzzy lookups.
   wildcard or Levenshtein automaton.
 - **Deep keys are safe.** Walks are iterative, so a long key costs heap, not
   native stack.
-- **One header, no dependencies.** `fst.hh`; label search uses SSE2 on x86-64.
+- **One header, no dependencies.** `fst.hh`; label search uses SSE2 on x86-64 and NEON on arm64.
 
 ## 🚀 Quick start
 

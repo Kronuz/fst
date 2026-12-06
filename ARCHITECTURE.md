@@ -42,8 +42,8 @@ lookup that ends at a node reads it without skipping the transitions.
 ## Lookup
 
 `get` walks the key byte by byte without materializing nodes: a chain node is one
-label compare and up to two varints; a general node is an SSE2 search over its label
-bytes and two fixed-width loads. Fields are read with 8-byte loads and masked; the
+label compare and up to two varints; a general node is a 16-byte SIMD search (SSE2 or
+NEON) over its label bytes and two fixed-width loads. Fields are read with 8-byte loads and masked; the
 16-byte trailer guarantees those loads stay in the buffer.
 
 ## Ordered traversal
